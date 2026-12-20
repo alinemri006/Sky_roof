@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#120507" />
 <title>SKYROOF | سكاي روف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,8 @@
   }
 
   *{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; }
+  html{ scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+  button, a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 
   body{
     font-family:'Cairo','Poppins',sans-serif;
@@ -43,6 +45,7 @@
   body.locked{
     overflow:hidden;
     height:100vh;
+    height:100dvh;
   }
 
   /* ================= SPLASH SCREEN ================= */
@@ -56,7 +59,7 @@
     justify-content:center;
     background:
       radial-gradient(circle at 50% 52%, rgba(122,22,34,.52) 0%, rgba(45,7,12,.94) 58%, #0f0406 100%);
-    transition:opacity .85s ease, visibility .85s ease;
+    transition:opacity .55s ease, visibility .55s ease;
     padding:18px;
     text-align:center;
   }
@@ -83,7 +86,6 @@
     opacity:.9;
   }
 
-  /* Pizza Stage */
   .pizza-stage{
     position:relative;
     width:min(310px, 76vw);
@@ -96,9 +98,9 @@
     user-select:none;
     -webkit-tap-highlight-color:transparent;
     direction:ltr;
+    touch-action:manipulation;
   }
 
-  /* Light smoke canvas */
   #splashSmoke{
     position:absolute;
     inset:-30% -24% -20% -24%;
@@ -115,7 +117,6 @@
     position:relative;
     z-index:2;
     border-radius:50%;
-    filter:drop-shadow(0 16px 24px rgba(0,0,0,.72)) drop-shadow(0 4px 10px rgba(0,0,0,.45));
     will-change:transform;
   }
   @keyframes spinPizza{
@@ -131,12 +132,12 @@
     position:relative;
     clip-path:circle(49.5% at 50% 50%);
     background:transparent;
+    box-shadow:0 12px 24px rgba(0,0,0,.55);
   }
 
   .pz{ width:100%; height:100%; display:block; }
-  .pz *{ transition:fill 2.8s ease, stroke 2.8s ease, opacity 2.8s ease; }
+  .pz *{ transition:fill 1.4s ease, stroke 1.4s ease, opacity 1.4s ease; }
 
-  /* ---- RAW (before click): pale dough, bright sauce, fresh veggies ---- */
   .pz-crust{ fill:#ead9b0; }
   .pz-crust-hi{ fill:none; stroke:rgba(255,255,255,.35); stroke-width:3; }
   .pz-sauce{ fill:#d83a2c; }
@@ -152,7 +153,6 @@
   .pz-rim circle{ fill:#7a3410; }
   .pz-rim{ opacity:0; }
 
-  /* ---- COOKED (after click): browned & reddish ---- */
   #splash.cooking .pz-crust{ fill:#c8782c; }
   #splash.cooking .pz-crust-hi{ stroke:rgba(255,210,120,.35); }
   #splash.cooking .pz-sauce{ fill:#a82a1a; }
@@ -183,7 +183,7 @@
     width:min(340px, 86vw);
     padding:13px 18px;
     border-radius:14px;
-    background:rgba(30,7,11,.85);
+    background:rgba(30,7,11,.92);
     border:1px solid rgba(230,184,76,.45);
     display:none;
     flex-direction:column;
@@ -211,13 +211,33 @@
     background:linear-gradient(90deg, var(--red-2), var(--gold));
     border-radius:999px;
   }
-  #splash.cooking .progress-fill{ animation:fill3s 3s linear forwards; }
-  @keyframes fill3s{
+  #splash.cooking .progress-fill{ animation:fillProgress 1.5s linear forwards; }
+  @keyframes fillProgress{
     from{ width:0%; }
     to{ width:100%; }
   }
 
-  /* ================= FLYING ITEM (per section) ================= */
+  /* ================= OPTIMIZED BLOBS (no blur filter) ================= */
+  .bg-blob{
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .blob-1{
+    width:780px; height:780px; top:-220px; left:-220px;
+    background:radial-gradient(circle, rgba(158,31,46,0.4) 0%, rgba(158,31,46,0.16) 45%, rgba(158,31,46,0) 72%);
+  }
+  .blob-2{
+    width:700px; height:700px; top:36%; right:-220px;
+    background:radial-gradient(circle, rgba(230,184,76,0.18) 0%, rgba(230,184,76,0.07) 45%, rgba(230,184,76,0) 72%);
+  }
+  .blob-3{
+    width:880px; height:880px; bottom:-280px; left:18%;
+    background:radial-gradient(circle, rgba(122,22,34,0.38) 0%, rgba(122,22,34,0.14) 45%, rgba(122,22,34,0) 72%);
+  }
+
+  /* ================= FLY LAYER ================= */
   #flyLayer{
     position:fixed;
     inset:0;
@@ -229,24 +249,12 @@
     position:absolute;
     left:0;
     top:0;
-    font-size:clamp(4.5rem, 15vw, 8.5rem);
+    font-size:clamp(3.5rem, 12vw, 7rem);
     line-height:1;
     opacity:0;
-    filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));
     will-change:transform, opacity;
-  }
-
-  .bg-blob{
-    position:fixed;
-    border-radius:50%;
-    filter:blur(110px);
     pointer-events:none;
-    z-index:0;
-    will-change:transform;
   }
-  .blob-1{ width:520px; height:520px; background:#9e1f2e; top:-120px; left:-120px; opacity:.32; }
-  .blob-2{ width:460px; height:460px; background:#e6b84c; top:38%; right:-140px; opacity:.14; }
-  .blob-3{ width:600px; height:600px; background:#7a1622; bottom:-200px; left:25%; opacity:.30; }
 
   #progress{
     position:fixed;
@@ -255,10 +263,9 @@
     width:0%;
     background:linear-gradient(90deg, var(--red-2), var(--gold));
     z-index:100;
-    transition:width .08s linear;
   }
 
-  /* HEADER */
+  /* ================= HEADER ================= */
   .header{
     position:fixed;
     top:0; left:0; right:0;
@@ -268,9 +275,7 @@
     align-items:center;
     gap:10px;
     padding:8px 16px;
-    background:rgba(26,5,9,0.85);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
+    background:rgba(26,5,9,0.94);
     border-bottom:1px solid rgba(230,184,76,0.25);
   }
 
@@ -331,19 +336,22 @@
     border-radius:10px;
     font-size:.84rem;
     font-weight:700;
-    transition:.25s;
+    transition:background .2s, border-color .2s, color .2s;
     border:1px solid transparent;
   }
   .nav a svg{ width:17px; height:17px; }
-  .nav a:hover{
-    background:rgba(230,184,76,0.14);
-    border-color:rgba(230,184,76,0.4);
-    color:#ffd24d;
-    transform:translateY(-2px);
+  @media (hover:hover){
+    .nav a:hover{
+      background:rgba(230,184,76,0.14);
+      border-color:rgba(230,184,76,0.4);
+      color:#ffd24d;
+    }
   }
 
+  /* ================= HERO ================= */
   .hero{
     min-height:100vh;
+    min-height:100dvh;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -366,7 +374,6 @@
     direction:ltr;
     unicode-bidi:isolate;
     line-height:1;
-    filter:drop-shadow(0 0 22px rgba(230,184,76,.35));
   }
   .hero-logo-main{
     display:flex;
@@ -375,6 +382,7 @@
     font-weight:800;
     font-size:clamp(2.3rem, 8.5vw, 4rem);
     letter-spacing:1px;
+    text-shadow:0 0 22px rgba(230,184,76,.35);
   }
   .hero-logo-sub{
     display:flex;
@@ -415,12 +423,11 @@
     margin-top:22px;
     padding:16px 22px;
     border-radius:16px;
-    background:linear-gradient(135deg, rgba(122,22,34,0.72), rgba(66,9,16,0.85));
+    background:linear-gradient(135deg, rgba(122,22,34,0.88), rgba(66,9,16,0.94));
     border:1px solid rgba(230,184,76,0.45);
     box-shadow:0 18px 40px -18px rgba(158,31,46,.7);
     max-width:540px;
     width:100%;
-    backdrop-filter:blur(10px);
   }
   .hours-box h3{
     color:#ffd24d;
@@ -471,6 +478,7 @@
     50%    { transform:translateY(8px); }
   }
 
+  /* ================= LAYOUT ================= */
   .wrap{
     position:relative;
     z-index:1;
@@ -506,6 +514,7 @@
     font-size:.92rem;
   }
 
+  /* ================= CAT MENU ================= */
   .cat-menu{
     display:flex;
     flex-direction:column;
@@ -520,15 +529,14 @@
     width:100%;
     padding:15px 20px;
     border-radius:14px;
-    background:linear-gradient(90deg, rgba(122,22,34,0.42), rgba(66,9,16,0.5));
+    background:linear-gradient(90deg, rgba(122,22,34,0.62), rgba(66,9,16,0.72));
     border:1px solid var(--card-line);
     color:var(--cream);
     font-family:inherit;
     font-size:1.02rem;
     font-weight:700;
     cursor:pointer;
-    transition:.3s cubic-bezier(.2,.8,.2,1);
-    backdrop-filter:blur(10px);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s, background .2s;
   }
   .cat-btn .lbl{
     display:flex;
@@ -545,17 +553,20 @@
     color:#ffd24d;
     display:flex;
     align-items:center;
-    transition:transform .3s;
+    transition:transform .25s;
   }
   .cat-btn .arrow svg{ width:18px; height:18px; }
-  .cat-btn:hover{
-    transform:translateX(-7px);
-    border-color:rgba(230,184,76,.65);
-    background:linear-gradient(90deg, rgba(158,31,46,0.58), rgba(122,22,34,0.45));
-    box-shadow:0 12px 28px -12px rgba(230,184,76,.4);
+  @media (hover:hover){
+    .cat-btn:hover{
+      transform:translateX(-7px);
+      border-color:rgba(230,184,76,.65);
+      background:linear-gradient(90deg, rgba(158,31,46,0.78), rgba(122,22,34,0.62));
+      box-shadow:0 12px 28px -12px rgba(230,184,76,.4);
+    }
+    .cat-btn:hover .arrow{ transform:translateX(-5px); }
   }
-  .cat-btn:hover .arrow{ transform:translateX(-5px); }
 
+  /* ================= MENU SECTIONS ================= */
   .menu-section{ padding:45px 0; }
   .menu-banner{
     text-align:center;
@@ -586,11 +597,10 @@
     gap:22px;
   }
   .sub-card{
-    background:rgba(30,7,11,0.72);
+    background:rgba(30,7,11,0.86);
     border:1px solid var(--card-line);
     border-radius:var(--radius);
     padding:20px 18px 22px;
-    backdrop-filter:blur(10px);
   }
   .sub-head{
     text-align:center;
@@ -689,6 +699,7 @@
     font-size:.85rem;
   }
 
+  /* ================= CONTACT ================= */
   .contact-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
@@ -696,14 +707,14 @@
     margin-top:10px;
   }
   .contact-card{
-    background:rgba(30,7,11,0.72);
+    background:rgba(30,7,11,0.86);
     border:1px solid var(--card-line);
     border-radius:16px;
     padding:20px;
     text-align:center;
     text-decoration:none;
     color:var(--text);
-    transition:.3s;
+    transition:transform .25s, border-color .2s, box-shadow .2s;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -717,12 +728,15 @@
     font-family:'Poppins',sans-serif;
     word-break:break-word;
   }
-  .contact-card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(230,184,76,.6);
-    box-shadow:0 16px 36px -16px rgba(158,31,46,.65);
+  @media (hover:hover){
+    .contact-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(230,184,76,.6);
+      box-shadow:0 16px 36px -16px rgba(158,31,46,.65);
+    }
   }
 
+  /* ================= FOOTER ================= */
   footer{
     position:relative;
     z-index:1;
@@ -740,14 +754,17 @@
     letter-spacing:2px;
   }
 
+  /* ================= REVEAL (safer + faster) ================= */
   .reveal{
     opacity:0;
-    transform:translateY(30px);
-    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    transform:translateY(18px);
+    transition:opacity .4s ease, transform .4s ease;
+    pointer-events:none;
   }
   .reveal.visible{
     opacity:1;
     transform:translateY(0);
+    pointer-events:auto;
   }
 
   @media (max-width:720px){
@@ -759,6 +776,15 @@
     .nav a svg{ width:19px; height:19px; }
     .sub-grid{ grid-template-columns:1fr; }
     section{ padding:50px 0; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+    }
+    .reveal{ opacity:1 !important; transform:none !important; pointer-events:auto !important; }
   }
 </style>
 </head>
@@ -774,12 +800,12 @@
   </defs>
 </svg>
 
-<!-- ================= SPLASH / PIZZA ENTRY ================= -->
+<!-- ================= SPLASH ================= -->
 <div id="splash">
   <div class="splash-title">SKYROOF</div>
   <div class="splash-sub">مرحباً بك في سكاي روف — اضغط على البيتزا لتبدأ</div>
 
-  <div class="pizza-stage" id="pizzaStage" role="button" aria-label="اضغط على البيتزا">
+  <div class="pizza-stage" id="pizzaStage" role="button" tabindex="0" aria-label="اضغط على البيتزا">
     <div class="pizza-spinner">
       <div class="pizza-disc">
         <svg class="pz" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -905,18 +931,17 @@
         </g></svg>
       </div>
     </div>
-    <!-- Very light smoke -->
     <canvas id="splashSmoke"></canvas>
   </div>
 
-  <div class="tap-hint">اضغط على البيتزا للخبز والدخول</div>
+  <div class="tap-hint">اضغط على البيتزا للخبز والدخول ⚡</div>
 
   <div class="login-box">
-    <p>جاري تسجيل الدخول وتجهيز المنيو... (3 ثواني)</p>
+    <p>جاري تجهيز المنيو... استعد! ⚡</p>
     <div class="progress-track">
       <div class="progress-fill"></div>
     </div>
-    <div class="en">Signing in &amp; baking your experience...</div>
+    <div class="en">Preparing your experience...</div>
   </div>
 </div>
 
@@ -924,7 +949,6 @@
 <div class="bg-blob blob-2"></div>
 <div class="bg-blob blob-3"></div>
 
-<!-- Flying item layer (behind content) -->
 <div id="flyLayer"></div>
 
 <div id="progress"></div>
@@ -1075,16 +1099,27 @@
 </footer>
 
 <script>
-/* ================= SPLASH LOGIC ================= */
+/* ================= SPLASH LOGIC (instant touch) ================= */
 const splash = document.getElementById('splash');
 const pizzaStage = document.getElementById('pizzaStage');
+const pizzaDisc = pizzaStage.querySelector('.pizza-disc');
 let splashStarted = false;
 let splashCooking = false;
 
-pizzaStage.addEventListener('click', () => {
+function startSplash() {
   if (splashStarted) return;
   splashStarted = true;
   splashCooking = true;
+
+  // instant visual feedback
+  if (pizzaDisc && pizzaDisc.animate) {
+    pizzaDisc.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(0.88)' },
+      { transform: 'scale(1)' }
+    ], { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  }
+
   splash.classList.add('cooking');
 
   setTimeout(() => {
@@ -1092,10 +1127,26 @@ pizzaStage.addEventListener('click', () => {
     document.body.classList.remove('locked');
     window.scrollTo({ top: 0, behavior: 'instant' });
     splashCooking = false;
-  }, 3000);
+    // recheck reveals after unlock
+    checkReveal();
+  }, 1500);
+}
+
+// pointerdown = fires the moment the finger touches (no click delay)
+pizzaStage.addEventListener('pointerdown', (e) => {
+  if (e.isPrimary) startSplash();
+});
+// fallback for older browsers
+pizzaStage.addEventListener('click', startSplash);
+// keyboard support
+pizzaStage.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    startSplash();
+  }
 });
 
-/* ================= LIGHT SMOKE (barely visible) ================= */
+/* ================= LIGHT SMOKE ================= */
 const sCanvas = document.getElementById('splashSmoke');
 const sCtx = sCanvas.getContext('2d');
 let sW = 0, sH = 0;
@@ -1153,7 +1204,6 @@ function animateSmoke() {
 animateSmoke();
 
 /* ================= MENU DATA ================= */
-/* fly = the signature item that flies across the background for each section */
 const MENU = [
   {
     id: "pizza",
@@ -1663,14 +1713,48 @@ document.querySelectorAll('.cat-btn').forEach(btn => {
   });
 });
 
-/* ================= FLYING ITEM PER SECTION ================= */
+/* ================= ROBUST REVEAL (observer + scroll fallback) ================= */
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0,
+  rootMargin: '250px 0px 250px 0px'   // fires 250px BEFORE entering → snappy feel
+});
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// Fallback: catch anything observer missed (iOS momentum scroll etc.)
+function checkReveal() {
+  const vh = window.innerHeight;
+  const margin = 250;
+  for (let i = revealEls.length - 1; i >= 0; i--) {
+    const el = revealEls[i];
+    if (el.classList.contains('visible')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh + margin && rect.bottom > -margin) {
+      el.classList.add('visible');
+      revealObserver.unobserve(el);
+    }
+  }
+}
+
+/* ================= FLYING ITEM ================= */
 const flyLayer = document.getElementById('flyLayer');
-let flyFromLeft = true;     // alternates every time: left→right, then right→left
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flyFromLeft = true;
 let lastFlyTime = 0;
 
 function launchFly(emoji) {
+  if (prefersReducedMotion) return;
   const now = Date.now();
-  if (now - lastFlyTime < 1400) return;  // avoid spam while scrolling fast
+  if (now - lastFlyTime < 1600) return;
   lastFlyTime = now;
 
   const el = document.createElement('div');
@@ -1680,20 +1764,18 @@ function launchFly(emoji) {
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const size = el.offsetWidth || 120;
-  const y = vh * (0.18 + Math.random() * 0.5);
+  const size = el.offsetWidth || 100;
+  const y = vh * (0.2 + Math.random() * 0.45);
 
-  const startX = flyFromLeft ? -size * 1.4 : vw + size * 0.4;
-  const endX   = flyFromLeft ? vw + size * 0.4 : -size * 1.4;
-  const spin   = flyFromLeft ? 360 : -360;
+  const startX = flyFromLeft ? -size * 1.3 : vw + size * 0.3;
+  const endX   = flyFromLeft ? vw + size * 0.3 : -size * 1.3;
   flyFromLeft = !flyFromLeft;
 
   const anim = el.animate([
-    { transform: 'translate(' + startX + 'px,' + y + 'px) rotate(0deg)',            opacity: 0 },
-    { transform: 'translate(' + (startX + (endX - startX) * 0.12) + 'px,' + y + 'px) rotate(' + (spin * 0.12) + 'deg)', opacity: 0.38, offset: 0.12 },
-    { transform: 'translate(' + (startX + (endX - startX) * 0.88) + 'px,' + (y - 30) + 'px) rotate(' + (spin * 0.88) + 'deg)', opacity: 0.38, offset: 0.88 },
-    { transform: 'translate(' + endX + 'px,' + (y - 40) + 'px) rotate(' + spin + 'deg)', opacity: 0 }
-  ], { duration: 6500, easing: 'linear', fill: 'forwards' });
+    { transform: 'translate(' + startX + 'px,' + y + 'px) scale(.7)', opacity: 0 },
+    { transform: 'translate(' + ((startX + endX) / 2) + 'px,' + (y - 20) + 'px) scale(1)', opacity: 0.28, offset: 0.5 },
+    { transform: 'translate(' + endX + 'px,' + (y - 40) + 'px) scale(.7)', opacity: 0 }
+  ], { duration: 4500, easing: 'ease-in-out', fill: 'forwards' });
 
   anim.onfinish = () => el.remove();
 }
@@ -1708,24 +1790,26 @@ const flyObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.menu-section').forEach(sec => flyObserver.observe(sec));
 
-/* ================= SCROLL PROGRESS ================= */
+/* ================= SCROLL HANDLER (throttled with rAF) ================= */
+const progressBar = document.getElementById('progress');
+let ticking = false;
+
 window.addEventListener('scroll', () => {
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  document.getElementById('progress').style.width = (ratio * 100) + '%';
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressBar.style.width = (ratio * 100) + '%';
+    checkReveal();
+  });
 }, { passive: true });
 
-/* Reveal */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+/* Initial reveal pass (catches anything in view on load) */
+checkReveal();
+setTimeout(checkReveal, 300);
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
